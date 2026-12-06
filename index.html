@@ -188,6 +188,88 @@
             margin-right: auto;
         }
 
+        .chrono-option {
+            margin: 30px auto;
+            padding: 25px;
+            background: rgba(56, 178, 172, 0.1);
+            border-radius: 16px;
+            border: 2px solid rgba(56, 178, 172, 0.3);
+            max-width: 500px;
+        }
+
+        .chrono-option h3 {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            color: var(--secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .chrono-option p {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+
+        .toggle-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .toggle-label {
+            font-size: 0.95rem;
+            color: var(--text-light);
+        }
+
+        .toggle-switch {
+            position: relative;
+            width: 60px;
+            height: 32px;
+        }
+
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .toggle-slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(255,255,255,0.1);
+            transition: 0.4s;
+            border-radius: 32px;
+        }
+
+        .toggle-slider:before {
+            position: absolute;
+            content: "";
+            height: 24px;
+            width: 24px;
+            left: 4px;
+            bottom: 4px;
+            background: var(--text-muted);
+            transition: 0.4s;
+            border-radius: 50%;
+        }
+
+        .toggle-switch input:checked + .toggle-slider {
+            background: var(--secondary);
+        }
+
+        .toggle-switch input:checked + .toggle-slider:before {
+            transform: translateX(28px);
+            background: white;
+        }
+
         .input-group {
             margin-bottom: 30px;
         }
@@ -280,6 +362,8 @@
             justify-content: space-between;
             align-items: center;
             margin-bottom: 12px;
+            flex-wrap: wrap;
+            gap: 10px;
         }
 
         .progress-text {
@@ -291,6 +375,40 @@
         .progress-score {
             font-weight: 600;
             color: var(--accent);
+        }
+
+        .chrono-display {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 24px;
+            background: linear-gradient(135deg, rgba(237, 137, 54, 0.2), rgba(236, 201, 75, 0.2));
+            border-radius: 12px;
+            border: 2px solid rgba(237, 137, 54, 0.4);
+            box-shadow: 0 4px 15px rgba(237, 137, 54, 0.2);
+        }
+
+        .chrono-display.hidden {
+            display: none;
+        }
+
+        .chrono-icon {
+            font-size: 28px;
+            animation: pulse 1s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.7; transform: scale(1.1); }
+        }
+
+        .chrono-time {
+            font-family: 'Space Mono', monospace;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent);
+            min-width: 80px;
+            text-shadow: 0 2px 10px rgba(237, 137, 54, 0.3);
         }
 
         .progress-bar {
@@ -577,8 +695,41 @@
 
         .results-detail {
             color: var(--text-muted);
-            margin-bottom: 40px;
+            margin-bottom: 20px;
             line-height: 1.7;
+        }
+
+        .results-time {
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            padding: 18px 35px;
+            background: linear-gradient(135deg, rgba(237, 137, 54, 0.2), rgba(236, 201, 75, 0.2));
+            border-radius: 16px;
+            border: 2px solid rgba(237, 137, 54, 0.4);
+            margin-bottom: 30px;
+            box-shadow: 0 8px 25px rgba(237, 137, 54, 0.2);
+        }
+
+        .results-time.hidden {
+            display: none;
+        }
+
+        .results-time-icon {
+            font-size: 36px;
+        }
+
+        .results-time-text {
+            font-family: 'Space Mono', monospace;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--accent);
+            text-shadow: 0 2px 10px rgba(237, 137, 54, 0.3);
+        }
+
+        .results-time-label {
+            font-size: 0.95rem;
+            color: var(--text-muted);
         }
 
         .stats-grid {
@@ -756,6 +907,18 @@
             .results-actions .btn {
                 width: 100%;
             }
+
+            .progress-info {
+                justify-content: center;
+            }
+
+            .chrono-time {
+                font-size: 1.3rem;
+            }
+
+            .results-time-text {
+                font-size: 1.6rem;
+            }
         }
 
         .confetti-container {
@@ -804,10 +967,24 @@
             <div class="welcome-icon">🚢</div>
             <h2 style="font-size: 1.8rem; margin-bottom: 20px;">Bienvenue !</h2>
             <p class="welcome-text">
-                Ce quiz interactif vous permettra d'évaluer vos connaissances sur les <strong>Incoterms 2020</strong>. 
+                Ce quiz interactif vous permettra d'évaluer vos connaissances sur les <strong>Incoterms 2020</strong>.
                 Vous répondrez à <strong>20 questions</strong> portant sur les différents aspects des règles du commerce international.
-                Les questions sont présentées dans un ordre aléatoire. À la fin du quiz, vous pourrez télécharger un <strong>rapport PDF détaillé</strong> de vos résultats.
+                Les questions et les réponses sont présentées dans un ordre aléatoire. À la fin du quiz, vous pourrez télécharger un <strong>rapport PDF détaillé</strong> de vos résultats.
             </p>
+
+            <div class="chrono-option">
+                <h3>⏱️ Mode Chronomètre</h3>
+                <p>Activez le chronomètre pour mesurer votre temps et suivre votre progression au fil de vos entraînements !</p>
+                <div class="toggle-container">
+                    <span class="toggle-label">Désactivé</span>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="chronoToggle">
+                        <span class="toggle-slider"></span>
+                    </label>
+                    <span class="toggle-label">Activé</span>
+                </div>
+            </div>
+
             <button class="btn btn-primary" onclick="startQuiz()">
                 <span>Commencer le Quiz</span>
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -820,6 +997,10 @@
             <div class="progress-container">
                 <div class="progress-info">
                     <span class="progress-text">Question <span id="currentQ">1</span>/20</span>
+                    <div class="chrono-display hidden" id="chronoDisplay">
+                        <span class="chrono-icon">⏱️</span>
+                        <span class="chrono-time" id="chronoTime">00:00</span>
+                    </div>
                     <span class="progress-score">Score: <span id="currentScore">0</span> pts</span>
                 </div>
                 <div class="progress-bar">
@@ -832,7 +1013,7 @@
                 <p class="question-text" id="questionText"></p>
                 <span class="question-hint" id="questionHint"></span>
                 <div class="options-container" id="optionsContainer"></div>
-                
+
                 <div class="feedback" id="feedback">
                     <div class="feedback-icon" id="feedbackIcon"></div>
                     <div class="feedback-text" id="feedbackText"></div>
@@ -866,6 +1047,14 @@
 
                 <h2 class="results-message" id="resultsMessage">Félicitations !</h2>
                 <p class="results-detail" id="resultsDetail"></p>
+
+                <div class="results-time hidden" id="resultsTime">
+                    <span class="results-time-icon">⏱️</span>
+                    <div>
+                        <div class="results-time-text" id="finalTime">00:00</div>
+                        <div class="results-time-label">Temps réalisé</div>
+                    </div>
+                </div>
 
                 <div class="stats-grid">
                     <div class="stat-item">
@@ -1036,7 +1225,7 @@
             },
             {
                 id: 9,
-                text: "Vous devez remettre une offre à un nouveau client brésilien (envoi par avion). Vous souhaitez lui proposer un service maximum sans subir les risques liés à des us et coutumes que vous pourriez ignorer. Quel est l'Incoterm le plus adapté ?",
+                text: "Vous devez remettre une offre à un nouveau client brésilien (envoi par avion). Vous souhaitez lui proposer un service maximum sans subir les risques liés aux procédures douanières import. Quel est l'Incoterm le plus adapté ?",
                 hint: "Question à choix unique",
                 multipleChoice: false,
                 options: [
@@ -1198,6 +1387,9 @@
         let studentName = '';
         let startTime = null;
         let endTime = null;
+        let chronoEnabled = false;
+        let chronoInterval = null;
+        let elapsedSeconds = 0;
 
         function shuffleArray(array) {
             const shuffled = [...array];
@@ -1220,18 +1412,52 @@
             }
         }
 
+        function formatTime(seconds) {
+            const mins = Math.floor(seconds / 60);
+            const secs = seconds % 60;
+            return `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+        }
+
+        function startChrono() {
+            if (chronoEnabled) {
+                elapsedSeconds = 0;
+                document.getElementById('chronoTime').textContent = '00:00';
+                chronoInterval = setInterval(() => {
+                    elapsedSeconds++;
+                    document.getElementById('chronoTime').textContent = formatTime(elapsedSeconds);
+                }, 1000);
+            }
+        }
+
+        function stopChrono() {
+            if (chronoInterval) {
+                clearInterval(chronoInterval);
+                chronoInterval = null;
+            }
+        }
+
         function startQuiz() {
+            chronoEnabled = document.getElementById('chronoToggle').checked;
             questions = shuffleArray(allQuestions);
             startTime = new Date();
+
             document.getElementById('welcomeScreen').classList.add('hidden');
             document.getElementById('quizScreen').style.display = 'block';
+
+            if (chronoEnabled) {
+                document.getElementById('chronoDisplay').classList.remove('hidden');
+                startChrono();
+            } else {
+                document.getElementById('chronoDisplay').classList.add('hidden');
+            }
+
             loadQuestion();
         }
 
         function loadQuestion() {
             const q = questions[currentQuestion];
             const totalQ = questions.length;
-            
+
             document.getElementById('currentQ').textContent = currentQuestion + 1;
             document.getElementById('progressFill').style.width = ((currentQuestion + 1) / totalQ * 100) + '%';
             document.getElementById('questionNumber').textContent = `Question ${currentQuestion + 1}`;
@@ -1241,7 +1467,10 @@
             const container = document.getElementById('optionsContainer');
             container.innerHTML = '';
 
-            q.options.forEach(opt => {
+            // Mélanger l'ordre des réponses
+            const shuffledOptions = shuffleArray(q.options);
+
+            shuffledOptions.forEach(opt => {
                 const div = document.createElement('div');
                 div.className = 'option';
                 div.dataset.id = opt.id;
@@ -1332,7 +1561,7 @@
 
             document.getElementById('validateBtn').classList.add('hidden');
             document.getElementById('nextBtn').classList.remove('hidden');
-            
+
             if (currentQuestion === questions.length - 1) {
                 document.getElementById('nextBtn').innerHTML = `
                     Voir les résultats
@@ -1380,12 +1609,22 @@
 
         function showResults() {
             endTime = new Date();
+            stopChrono();
+
             document.getElementById('quizScreen').style.display = 'none';
             document.getElementById('resultsScreen').style.display = 'block';
 
             const percentage = (score / questions.length) * 100;
             document.getElementById('scoreCircle').style.setProperty('--score-percent', percentage + '%');
             document.getElementById('finalScore').textContent = Math.round(percentage) + '%';
+
+            // Afficher le temps si le chronomètre était activé
+            if (chronoEnabled) {
+                document.getElementById('resultsTime').classList.remove('hidden');
+                document.getElementById('finalTime').textContent = formatTime(elapsedSeconds);
+            } else {
+                document.getElementById('resultsTime').classList.add('hidden');
+            }
 
             const correct = answers.filter(a => a.status === 'correct').length;
             const partial = answers.filter(a => a.status === 'partial').length;
@@ -1476,19 +1715,19 @@
 
             const { jsPDF } = window.jspdf;
             const doc = new jsPDF('p', 'mm', 'a4');
-            
+
             const pageWidth = 210;
             const pageHeight = 297;
             const marginLeft = 20;
             const marginRight = 20;
             const textWidth = pageWidth - marginLeft - marginRight;
-            
+
             const percentage = Math.round((score / questions.length) * 100);
             const duration = Math.round((endTime - startTime) / 1000 / 60);
-            const dateStr = new Date().toLocaleDateString('fr-FR', { 
-                weekday: 'long', 
-                year: 'numeric', 
-                month: 'long', 
+            const dateStr = new Date().toLocaleDateString('fr-FR', {
+                weekday: 'long',
+                year: 'numeric',
+                month: 'long',
                 day: 'numeric',
                 hour: '2-digit',
                 minute: '2-digit'
@@ -1515,29 +1754,46 @@
             // Student info
             doc.setFillColor(245, 247, 250);
             doc.roundedRect(marginLeft, 50, textWidth, 24, 2, 2, 'F');
-            
+
             doc.setTextColor(50, 50, 50);
             doc.setFontSize(9);
             doc.setFont('helvetica', 'bold');
             doc.text('Etudiant(e) :', marginLeft + 4, 60);
             doc.setFont('helvetica', 'normal');
             doc.text(studentName, marginLeft + 28, 60);
-            
+
             doc.setFont('helvetica', 'bold');
             doc.text('Date :', marginLeft + 4, 68);
             doc.setFont('helvetica', 'normal');
             doc.text(dateStr, marginLeft + 16, 68);
-            
+
+            // Afficher le temps (chronomètre ou durée estimée)
             doc.setFont('helvetica', 'bold');
-            doc.text('Duree :', marginLeft + 115, 60);
+            doc.text('Temps :', marginLeft + 115, 60);
             doc.setFont('helvetica', 'normal');
-            doc.text(`${duration} min`, marginLeft + 130, 60);
+            if (chronoEnabled) {
+                doc.setTextColor(237, 137, 54);
+                doc.setFont('helvetica', 'bold');
+                doc.text(formatTime(elapsedSeconds), marginLeft + 132, 60);
+                doc.setTextColor(50, 50, 50);
+                doc.setFont('helvetica', 'normal');
+            } else {
+                doc.text(`${duration} min`, marginLeft + 132, 60);
+            }
+
+            // Chrono indicator si activé
+            if (chronoEnabled) {
+                doc.setFont('helvetica', 'italic');
+                doc.setFontSize(7);
+                doc.setTextColor(120, 120, 120);
+                doc.text('(chronometre)', marginLeft + 132, 65);
+            }
 
             // Score boxes
             const scoreColor = percentage >= 60 ? successColor : percentage >= 40 ? warningColor : errorColor;
             doc.setFillColor(...scoreColor);
             doc.roundedRect(marginLeft, 82, 38, 28, 2, 2, 'F');
-            
+
             doc.setTextColor(255, 255, 255);
             doc.setFontSize(20);
             doc.setFont('helvetica', 'bold');
@@ -1592,7 +1848,7 @@
             doc.setFontSize(11);
             doc.setFont('helvetica', 'bold');
             doc.text('DETAIL DES REPONSES', marginLeft, 138);
-            
+
             doc.setDrawColor(...accentColor);
             doc.setLineWidth(0.4);
             doc.line(marginLeft, 141, pageWidth - marginRight, 141);
@@ -1609,15 +1865,15 @@
 
                 const statusColor = a.status === 'correct' ? successColor : a.status === 'partial' ? warningColor : errorColor;
                 const bgColor = a.status === 'correct' ? [235, 255, 240] : a.status === 'partial' ? [255, 248, 230] : [255, 235, 235];
-                
+
                 // Question text
                 doc.setFontSize(8);
                 const qText = `Q${i + 1}: ${a.questionText}`;
                 const splitQ = doc.splitTextToSize(qText, maxTextWidth);
-                
+
                 const selectedTexts = a.options.filter(o => a.selected.includes(o.id)).map(o => o.text);
                 const correctTexts = a.options.filter(o => a.correct.includes(o.id)).map(o => o.text);
-                
+
                 let blockHeight = splitQ.length * 3.5 + 14;
                 if (a.status !== 'correct') blockHeight += 5;
 
@@ -1629,7 +1885,7 @@
                 // Background
                 doc.setFillColor(...bgColor);
                 doc.roundedRect(marginLeft, yPos - 2, textWidth, blockHeight, 2, 2, 'F');
-                
+
                 // Status bar
                 doc.setFillColor(...statusColor);
                 doc.rect(marginLeft, yPos - 2, 2.5, blockHeight, 'F');
@@ -1643,11 +1899,11 @@
                 // Student answer
                 const answerText = selectedTexts.join(', ');
                 doc.setFillColor(...(a.status === 'correct' ? [200, 255, 210] : [255, 200, 200]));
-                
+
                 doc.setFont('helvetica', 'bold');
                 doc.setFontSize(8);
                 doc.setTextColor(...(a.status === 'correct' ? [30, 100, 50] : [180, 50, 50]));
-                
+
                 const answerLabel = 'Reponse donnee : ';
                 const splitAnswer = doc.splitTextToSize(answerLabel + answerText, maxTextWidth);
                 doc.text(splitAnswer, marginLeft + 6, yPos + 1);
@@ -1688,11 +1944,14 @@
             answers = [];
             startTime = null;
             endTime = null;
+            elapsedSeconds = 0;
+            stopChrono();
 
             document.getElementById('resultsScreen').style.display = 'none';
             document.getElementById('quizScreen').style.display = 'none';
             document.getElementById('welcomeScreen').classList.remove('hidden');
             document.getElementById('currentScore').textContent = '0';
+            document.getElementById('chronoTime').textContent = '00:00';
         }
 
         document.addEventListener('DOMContentLoaded', () => {
