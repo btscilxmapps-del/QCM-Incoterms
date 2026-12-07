@@ -347,6 +347,26 @@
             color: var(--bg-dark);
         }
 
+        .btn-save {
+            padding: 12px 20px;
+            font-size: 0.85rem;
+            background: rgba(56, 178, 172, 0.2);
+            border: 2px solid var(--secondary);
+            color: var(--secondary);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+        }
+
+        .btn-save:hover {
+            background: var(--secondary);
+            color: var(--bg-dark);
+        }
+
         .btn-pause {
             padding: 10px 16px;
             font-size: 0.85rem;
@@ -377,6 +397,20 @@
         @keyframes pulse-green {
             0%, 100% { box-shadow: 0 0 0 0 rgba(72, 187, 120, 0.4); }
             50% { box-shadow: 0 0 0 8px rgba(72, 187, 120, 0); }
+        }
+
+        .btn-load {
+            padding: 14px 28px;
+            font-size: 0.95rem;
+            background: rgba(56, 178, 172, 0.15);
+            border: 2px solid var(--secondary);
+            color: var(--secondary);
+            margin-top: 20px;
+        }
+
+        .btn-load:hover {
+            background: var(--secondary);
+            color: var(--bg-dark);
         }
 
         .quiz-screen {
@@ -493,6 +527,12 @@
         @keyframes shimmer {
             0% { transform: translateX(-100%); }
             100% { transform: translateX(100%); }
+        }
+
+        .quiz-actions {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 20px;
         }
 
         /* Pause overlay */
@@ -1067,6 +1107,57 @@
             margin-top: 30px;
         }
 
+        .load-section {
+            margin-top: 30px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .load-section h3 {
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            color: var(--text-muted);
+        }
+
+        .file-input-wrapper {
+            position: relative;
+            display: inline-block;
+        }
+
+        .file-input-wrapper input[type="file"] {
+            position: absolute;
+            left: 0;
+            top: 0;
+            opacity: 0;
+            cursor: pointer;
+            width: 100%;
+            height: 100%;
+        }
+
+        .save-notification {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--success);
+            color: white;
+            padding: 16px 28px;
+            border-radius: 12px;
+            font-weight: 600;
+            box-shadow: 0 10px 30px rgba(72, 187, 120, 0.4);
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.4s ease;
+            z-index: 1001;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .save-notification.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
         @media (max-width: 768px) {
             .container {
                 padding: 15px;
@@ -1125,6 +1216,10 @@
 
             .resource-arrow {
                 display: none;
+            }
+
+            .quiz-actions {
+                flex-wrap: wrap;
             }
         }
 
@@ -1198,6 +1293,21 @@
                     <path d="M5 12h14M12 5l7 7-7 7"/>
                 </svg>
             </button>
+
+            <div class="load-section">
+                <h3>📂 Reprendre une partie sauvegardée</h3>
+                <div class="file-input-wrapper">
+                    <button class="btn btn-load">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                            <polyline points="17 8 12 3 7 8"/>
+                            <line x1="12" y1="3" x2="12" y2="15"/>
+                        </svg>
+                        Charger une sauvegarde
+                    </button>
+                    <input type="file" id="loadFileInput" accept=".json" onchange="loadSavedGame(event)">
+                </div>
+            </div>
         </section>
 
         <section class="quiz-screen" id="quizScreen">
@@ -1219,6 +1329,17 @@
                 <div class="progress-bar">
                     <div class="progress-fill" id="progressFill" style="width: 5%"></div>
                 </div>
+            </div>
+
+            <div class="quiz-actions">
+                <button class="btn-save" onclick="saveGame()">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
+                        <polyline points="17 21 17 13 7 13 7 21"/>
+                        <polyline points="7 3 7 8 15 8"/>
+                    </svg>
+                    Sauvegarder ma progression
+                </button>
             </div>
 
             <div class="question-card" id="questionCard">
@@ -1313,6 +1434,12 @@
         <div class="copyright">© Christian S. - BTS Commerce International</div>
     </div>
 
+    <!-- Save notification -->
+    <div class="save-notification" id="saveNotification">
+        <span>✅</span>
+        <span>Progression sauvegardée !</span>
+    </div>
+
     <!-- Pause Overlay -->
     <div class="pause-overlay" id="pauseOverlay">
         <div class="pause-content">
@@ -1365,6 +1492,10 @@
     </div>
 
     <script>
+        // Nom du jeu pour les fichiers de sauvegarde
+        const GAME_NAME = "Quiz-Incoterms-2020";
+        const GAME_VERSION = "1.0";
+
         const allQuestions = [
             {
                 id: 1,
@@ -1695,19 +1826,15 @@
             const pauseOverlay = document.getElementById('pauseOverlay');
 
             if (isPaused) {
-                // Mettre en pause
                 stopChrono();
                 pauseBtn.classList.add('paused');
                 pauseIcon.textContent = '▶️';
                 pauseText.textContent = 'Reprendre';
                 chronoDisplay.classList.add('paused');
                 document.getElementById('chronoIcon').textContent = '⏸️';
-
-                // Afficher l'overlay avec le temps actuel
                 document.getElementById('pauseTime').textContent = formatTime(elapsedSeconds);
                 pauseOverlay.classList.add('show');
             } else {
-                // Reprendre
                 pauseBtn.classList.remove('paused');
                 pauseIcon.textContent = '⏸️';
                 pauseText.textContent = 'Pause';
@@ -1716,6 +1843,123 @@
                 pauseOverlay.classList.remove('show');
                 startChrono();
             }
+        }
+
+        function saveGame() {
+            // Arrêter le chrono temporairement pour la sauvegarde
+            const wasRunning = chronoInterval !== null;
+            stopChrono();
+
+            const saveData = {
+                gameName: GAME_NAME,
+                gameVersion: GAME_VERSION,
+                saveDate: new Date().toISOString(),
+                questions: questions,
+                currentQuestion: currentQuestion,
+                score: score,
+                answers: answers,
+                chronoEnabled: chronoEnabled,
+                elapsedSeconds: elapsedSeconds,
+                startTime: startTime ? startTime.toISOString() : null
+            };
+
+            const dataStr = JSON.stringify(saveData, null, 2);
+            const blob = new Blob([dataStr], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+
+            const dateStr = new Date().toISOString().split('T')[0];
+            const timeStr = new Date().toTimeString().split(' ')[0].replace(/:/g, '-');
+            const fileName = `${GAME_NAME}_Sauvegarde_${dateStr}_${timeStr}.json`;
+
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = fileName;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+
+            // Reprendre le chrono si nécessaire
+            if (wasRunning && chronoEnabled && !isPaused) {
+                startChrono();
+            }
+
+            // Afficher la notification
+            showSaveNotification();
+        }
+
+        function showSaveNotification() {
+            const notification = document.getElementById('saveNotification');
+            notification.classList.add('show');
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+
+        function loadSavedGame(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const saveData = JSON.parse(e.target.result);
+
+                    // Vérifier que c'est bien une sauvegarde de ce jeu
+                    if (saveData.gameName !== GAME_NAME) {
+                        alert(`Ce fichier n'est pas une sauvegarde du ${GAME_NAME}.\nFichier chargé : ${saveData.gameName || 'Inconnu'}`);
+                        return;
+                    }
+
+                    // Restaurer l'état du jeu
+                    questions = saveData.questions;
+                    currentQuestion = saveData.currentQuestion;
+                    score = saveData.score;
+                    answers = saveData.answers;
+                    chronoEnabled = saveData.chronoEnabled;
+                    elapsedSeconds = saveData.elapsedSeconds;
+                    startTime = saveData.startTime ? new Date(saveData.startTime) : new Date();
+                    isPaused = false;
+
+                    // Afficher l'écran de quiz
+                    document.getElementById('welcomeScreen').classList.add('hidden');
+                    document.getElementById('quizScreen').style.display = 'block';
+
+                    // Configurer le chronomètre
+                    if (chronoEnabled) {
+                        document.getElementById('chronoContainer').classList.remove('hidden');
+                        document.getElementById('chronoTime').textContent = formatTime(elapsedSeconds);
+                        startChrono();
+                    } else {
+                        document.getElementById('chronoContainer').classList.add('hidden');
+                    }
+
+                    // Mettre à jour le score affiché
+                    document.getElementById('currentScore').textContent = score.toFixed(1);
+
+                    // Charger la question actuelle
+                    loadQuestion();
+
+                    // Afficher un message de confirmation
+                    const saveDate = new Date(saveData.saveDate);
+                    const dateFormatted = saveDate.toLocaleDateString('fr-FR', {
+                        day: 'numeric',
+                        month: 'long',
+                        year: 'numeric',
+                        hour: '2-digit',
+                        minute: '2-digit'
+                    });
+                    alert(`Partie restaurée !\n\nSauvegarde du ${dateFormatted}\nQuestion ${currentQuestion + 1}/20\nScore actuel : ${score.toFixed(1)} pts`);
+
+                } catch (error) {
+                    alert('Erreur lors du chargement de la sauvegarde. Le fichier est peut-être corrompu.');
+                    console.error('Erreur de chargement:', error);
+                }
+            };
+            reader.readAsText(file);
+
+            // Réinitialiser l'input file pour permettre de recharger le même fichier
+            event.target.value = '';
         }
 
         function startQuiz() {
@@ -1903,7 +2147,6 @@
             document.getElementById('scoreCircle').style.setProperty('--score-percent', percentage + '%');
             document.getElementById('finalScore').textContent = Math.round(percentage) + '%';
 
-            // Afficher le temps si le chronomètre était activé
             if (chronoEnabled) {
                 document.getElementById('resultsTime').classList.remove('hidden');
                 document.getElementById('finalTime').textContent = formatTime(elapsedSeconds);
@@ -2052,7 +2295,6 @@
             doc.setFont('helvetica', 'normal');
             doc.text(dateStr, marginLeft + 16, 68);
 
-            // Afficher le temps (chronomètre ou durée estimée)
             doc.setFont('helvetica', 'bold');
             doc.text('Temps :', marginLeft + 115, 60);
             doc.setFont('helvetica', 'normal');
@@ -2066,7 +2308,6 @@
                 doc.text(`${duration} min`, marginLeft + 132, 60);
             }
 
-            // Chrono indicator si activé
             if (chronoEnabled) {
                 doc.setFont('helvetica', 'italic');
                 doc.setFontSize(7);
@@ -2151,7 +2392,6 @@
                 const statusColor = a.status === 'correct' ? successColor : a.status === 'partial' ? warningColor : errorColor;
                 const bgColor = a.status === 'correct' ? [235, 255, 240] : a.status === 'partial' ? [255, 248, 230] : [255, 235, 235];
 
-                // Question text
                 doc.setFontSize(8);
                 const qText = `Q${i + 1}: ${a.questionText}`;
                 const splitQ = doc.splitTextToSize(qText, maxTextWidth);
@@ -2167,21 +2407,17 @@
                     yPos = 20;
                 }
 
-                // Background
                 doc.setFillColor(...bgColor);
                 doc.roundedRect(marginLeft, yPos - 2, textWidth, blockHeight, 2, 2, 'F');
 
-                // Status bar
                 doc.setFillColor(...statusColor);
                 doc.rect(marginLeft, yPos - 2, 2.5, blockHeight, 'F');
 
-                // Question
                 doc.setTextColor(40, 40, 40);
                 doc.setFont('helvetica', 'bold');
                 doc.text(splitQ, marginLeft + 6, yPos + 2);
                 yPos += splitQ.length * 3.5 + 2;
 
-                // Student answer
                 const answerText = selectedTexts.join(', ');
                 doc.setFillColor(...(a.status === 'correct' ? [200, 255, 210] : [255, 200, 200]));
 
@@ -2194,7 +2430,6 @@
                 doc.text(splitAnswer, marginLeft + 6, yPos + 1);
                 yPos += splitAnswer.length * 3.5 + 1;
 
-                // Correct answer
                 if (a.status !== 'correct') {
                     doc.setTextColor(...successColor);
                     doc.setFont('helvetica', 'normal');
@@ -2220,7 +2455,7 @@
             }
 
             const safeName = studentName.replace(/[^a-zA-Z0-9\s]/g, '').replace(/\s+/g, '_');
-            doc.save(`Quiz_Incoterms_${safeName}_${new Date().toISOString().split('T')[0]}.pdf`);
+            doc.save(`${GAME_NAME}_Rapport_${safeName}_${new Date().toISOString().split('T')[0]}.pdf`);
         }
 
         function restartQuiz() {
@@ -2239,7 +2474,6 @@
             document.getElementById('currentScore').textContent = '0';
             document.getElementById('chronoTime').textContent = '00:00';
 
-            // Reset pause button state
             const pauseBtn = document.getElementById('pauseBtn');
             pauseBtn.classList.remove('paused');
             document.getElementById('pauseIcon').textContent = '⏸️';
