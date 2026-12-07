@@ -347,6 +347,38 @@
             color: var(--bg-dark);
         }
 
+        .btn-pause {
+            padding: 10px 16px;
+            font-size: 0.85rem;
+            background: rgba(237, 137, 54, 0.2);
+            border: 2px solid var(--accent);
+            color: var(--accent);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 600;
+        }
+
+        .btn-pause:hover {
+            background: var(--accent);
+            color: var(--bg-dark);
+        }
+
+        .btn-pause.paused {
+            background: var(--success);
+            border-color: var(--success);
+            color: var(--bg-dark);
+            animation: pulse-green 1.5s ease-in-out infinite;
+        }
+
+        @keyframes pulse-green {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(72, 187, 120, 0.4); }
+            50% { box-shadow: 0 0 0 8px rgba(72, 187, 120, 0); }
+        }
+
         .quiz-screen {
             display: none;
         }
@@ -377,6 +409,16 @@
             color: var(--accent);
         }
 
+        .chrono-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .chrono-container.hidden {
+            display: none;
+        }
+
         .chrono-display {
             display: flex;
             align-items: center;
@@ -388,13 +430,19 @@
             box-shadow: 0 4px 15px rgba(237, 137, 54, 0.2);
         }
 
-        .chrono-display.hidden {
-            display: none;
+        .chrono-display.paused {
+            background: linear-gradient(135deg, rgba(72, 187, 120, 0.2), rgba(56, 178, 172, 0.2));
+            border-color: rgba(72, 187, 120, 0.4);
+            box-shadow: 0 4px 15px rgba(72, 187, 120, 0.2);
         }
 
         .chrono-icon {
             font-size: 28px;
             animation: pulse 1s ease-in-out infinite;
+        }
+
+        .chrono-display.paused .chrono-icon {
+            animation: none;
         }
 
         @keyframes pulse {
@@ -409,6 +457,11 @@
             color: var(--accent);
             min-width: 80px;
             text-shadow: 0 2px 10px rgba(237, 137, 54, 0.3);
+        }
+
+        .chrono-display.paused .chrono-time {
+            color: var(--success);
+            text-shadow: 0 2px 10px rgba(72, 187, 120, 0.3);
         }
 
         .progress-bar {
@@ -440,6 +493,139 @@
         @keyframes shimmer {
             0% { transform: translateX(-100%); }
             100% { transform: translateX(100%); }
+        }
+
+        /* Pause overlay */
+        .pause-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(13, 27, 42, 0.95);
+            z-index: 100;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .pause-overlay.show {
+            display: flex;
+        }
+
+        .pause-content {
+            background: var(--bg-card);
+            padding: 50px;
+            border-radius: 24px;
+            max-width: 600px;
+            width: 90%;
+            text-align: center;
+            box-shadow: var(--shadow);
+            border: 2px solid rgba(72, 187, 120, 0.3);
+            animation: modalSlide 0.3s ease;
+        }
+
+        .pause-icon {
+            font-size: 60px;
+            margin-bottom: 20px;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .pause-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--success);
+            margin-bottom: 15px;
+        }
+
+        .pause-text {
+            color: var(--text-muted);
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .pause-time {
+            font-family: 'Space Mono', monospace;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--success);
+            margin-bottom: 30px;
+            text-shadow: 0 2px 15px rgba(72, 187, 120, 0.4);
+        }
+
+        .resources-section {
+            background: rgba(56, 178, 172, 0.1);
+            border-radius: 16px;
+            padding: 25px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(56, 178, 172, 0.3);
+        }
+
+        .resources-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--secondary);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .resource-links {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .resource-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 15px 20px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 12px;
+            text-decoration: none;
+            color: var(--text-light);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .resource-link:hover {
+            background: rgba(56, 178, 172, 0.2);
+            border-color: var(--secondary);
+            transform: translateX(5px);
+        }
+
+        .resource-icon {
+            font-size: 28px;
+        }
+
+        .resource-info {
+            text-align: left;
+            flex: 1;
+        }
+
+        .resource-name {
+            font-weight: 600;
+            font-size: 1rem;
+            margin-bottom: 4px;
+        }
+
+        .resource-desc {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .resource-arrow {
+            font-size: 20px;
+            color: var(--secondary);
         }
 
         .question-card {
@@ -919,6 +1105,27 @@
             .results-time-text {
                 font-size: 1.6rem;
             }
+
+            .pause-content {
+                padding: 30px 20px;
+            }
+
+            .pause-time {
+                font-size: 2rem;
+            }
+
+            .resource-link {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .resource-info {
+                text-align: center;
+            }
+
+            .resource-arrow {
+                display: none;
+            }
         }
 
         .confetti-container {
@@ -974,7 +1181,7 @@
 
             <div class="chrono-option">
                 <h3>⏱️ Mode Chronomètre</h3>
-                <p>Activez le chronomètre pour mesurer votre temps et suivre votre progression au fil de vos entraînements !</p>
+                <p>Activez le chronomètre pour mesurer votre temps et suivre votre progression. Vous pourrez le mettre en <strong>pause</strong> pour consulter les schémas pédagogiques !</p>
                 <div class="toggle-container">
                     <span class="toggle-label">Désactivé</span>
                     <label class="toggle-switch">
@@ -997,9 +1204,15 @@
             <div class="progress-container">
                 <div class="progress-info">
                     <span class="progress-text">Question <span id="currentQ">1</span>/20</span>
-                    <div class="chrono-display hidden" id="chronoDisplay">
-                        <span class="chrono-icon">⏱️</span>
-                        <span class="chrono-time" id="chronoTime">00:00</span>
+                    <div class="chrono-container hidden" id="chronoContainer">
+                        <div class="chrono-display" id="chronoDisplay">
+                            <span class="chrono-icon" id="chronoIcon">⏱️</span>
+                            <span class="chrono-time" id="chronoTime">00:00</span>
+                        </div>
+                        <button class="btn-pause" id="pauseBtn" onclick="togglePause()">
+                            <span id="pauseIcon">⏸️</span>
+                            <span id="pauseText">Pause</span>
+                        </button>
                     </div>
                     <span class="progress-score">Score: <span id="currentScore">0</span> pts</span>
                 </div>
@@ -1098,6 +1311,43 @@
         </section>
 
         <div class="copyright">© Christian S. - BTS Commerce International</div>
+    </div>
+
+    <!-- Pause Overlay -->
+    <div class="pause-overlay" id="pauseOverlay">
+        <div class="pause-content">
+            <div class="pause-icon">⏸️</div>
+            <h2 class="pause-title">Quiz en pause</h2>
+            <p class="pause-text">Le chronomètre est arrêté. Profitez-en pour consulter les schémas pédagogiques !</p>
+            <div class="pause-time" id="pauseTime">00:00</div>
+
+            <div class="resources-section">
+                <div class="resources-title">📚 Ressources pédagogiques</div>
+                <div class="resource-links">
+                    <a href="https://btscilxmapps-del.github.io/incoterms-multimodaux/" target="_blank" class="resource-link">
+                        <span class="resource-icon">🚛</span>
+                        <div class="resource-info">
+                            <div class="resource-name">Incoterms Multimodaux</div>
+                            <div class="resource-desc">EXW, FCA, CPT, CIP, DAP, DPU, DDP</div>
+                        </div>
+                        <span class="resource-arrow">→</span>
+                    </a>
+                    <a href="https://btscilxmapps-del.github.io/incoterms-maritimes/" target="_blank" class="resource-link">
+                        <span class="resource-icon">🚢</span>
+                        <div class="resource-info">
+                            <div class="resource-name">Incoterms Maritimes</div>
+                            <div class="resource-desc">FAS, FOB, CFR, CIF</div>
+                        </div>
+                        <span class="resource-arrow">→</span>
+                    </a>
+                </div>
+            </div>
+
+            <button class="btn btn-primary" onclick="togglePause()">
+                <span>▶️</span>
+                <span>Reprendre le Quiz</span>
+            </button>
+        </div>
     </div>
 
     <div class="modal-overlay" id="nameModal">
@@ -1390,6 +1640,7 @@
         let chronoEnabled = false;
         let chronoInterval = null;
         let elapsedSeconds = 0;
+        let isPaused = false;
 
         function shuffleArray(array) {
             const shuffled = [...array];
@@ -1419,9 +1670,7 @@
         }
 
         function startChrono() {
-            if (chronoEnabled) {
-                elapsedSeconds = 0;
-                document.getElementById('chronoTime').textContent = '00:00';
+            if (chronoEnabled && !isPaused) {
                 chronoInterval = setInterval(() => {
                     elapsedSeconds++;
                     document.getElementById('chronoTime').textContent = formatTime(elapsedSeconds);
@@ -1436,19 +1685,55 @@
             }
         }
 
+        function togglePause() {
+            isPaused = !isPaused;
+
+            const pauseBtn = document.getElementById('pauseBtn');
+            const pauseIcon = document.getElementById('pauseIcon');
+            const pauseText = document.getElementById('pauseText');
+            const chronoDisplay = document.getElementById('chronoDisplay');
+            const pauseOverlay = document.getElementById('pauseOverlay');
+
+            if (isPaused) {
+                // Mettre en pause
+                stopChrono();
+                pauseBtn.classList.add('paused');
+                pauseIcon.textContent = '▶️';
+                pauseText.textContent = 'Reprendre';
+                chronoDisplay.classList.add('paused');
+                document.getElementById('chronoIcon').textContent = '⏸️';
+
+                // Afficher l'overlay avec le temps actuel
+                document.getElementById('pauseTime').textContent = formatTime(elapsedSeconds);
+                pauseOverlay.classList.add('show');
+            } else {
+                // Reprendre
+                pauseBtn.classList.remove('paused');
+                pauseIcon.textContent = '⏸️';
+                pauseText.textContent = 'Pause';
+                chronoDisplay.classList.remove('paused');
+                document.getElementById('chronoIcon').textContent = '⏱️';
+                pauseOverlay.classList.remove('show');
+                startChrono();
+            }
+        }
+
         function startQuiz() {
             chronoEnabled = document.getElementById('chronoToggle').checked;
             questions = shuffleArray(allQuestions);
             startTime = new Date();
+            elapsedSeconds = 0;
+            isPaused = false;
 
             document.getElementById('welcomeScreen').classList.add('hidden');
             document.getElementById('quizScreen').style.display = 'block';
 
             if (chronoEnabled) {
-                document.getElementById('chronoDisplay').classList.remove('hidden');
+                document.getElementById('chronoContainer').classList.remove('hidden');
+                document.getElementById('chronoTime').textContent = '00:00';
                 startChrono();
             } else {
-                document.getElementById('chronoDisplay').classList.add('hidden');
+                document.getElementById('chronoContainer').classList.add('hidden');
             }
 
             loadQuestion();
@@ -1945,6 +2230,7 @@
             startTime = null;
             endTime = null;
             elapsedSeconds = 0;
+            isPaused = false;
             stopChrono();
 
             document.getElementById('resultsScreen').style.display = 'none';
@@ -1952,6 +2238,14 @@
             document.getElementById('welcomeScreen').classList.remove('hidden');
             document.getElementById('currentScore').textContent = '0';
             document.getElementById('chronoTime').textContent = '00:00';
+
+            // Reset pause button state
+            const pauseBtn = document.getElementById('pauseBtn');
+            pauseBtn.classList.remove('paused');
+            document.getElementById('pauseIcon').textContent = '⏸️';
+            document.getElementById('pauseText').textContent = 'Pause';
+            document.getElementById('chronoDisplay').classList.remove('paused');
+            document.getElementById('chronoIcon').textContent = '⏱️';
         }
 
         document.addEventListener('DOMContentLoaded', () => {
